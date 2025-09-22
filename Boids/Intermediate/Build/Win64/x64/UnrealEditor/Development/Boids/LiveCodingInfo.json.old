@@ -1,0 +1,9 @@
+{
+	"RemapUnityFiles": 
+	{
+		"Module.Boids.gen.cpp.obj": [
+			"Boid.gen.cpp.obj",
+			"Boids.init.gen.cpp.obj"
+		]
+	}
+}

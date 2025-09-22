@@ -1,0 +1,8 @@
+{
+	"SourceFiles": [
+		"C:\\Users\\s4401106\\Documents\\GitHub\\ct5108-assignment-1-boids-jackhwkr\\Boids\\Source\\Boids\\Boids.Build.cs",
+		"C:\\Users\\s4401106\\Documents\\GitHub\\ct5108-assignment-1-boids-jackhwkr\\Boids\\Source\\Boids.Target.cs",
+		"C:\\Users\\s4401106\\Documents\\GitHub\\ct5108-assignment-1-boids-jackhwkr\\Boids\\Source\\BoidsEditor.Target.cs"
+	],
+	"EngineVersion": "5.6.0"
+}
