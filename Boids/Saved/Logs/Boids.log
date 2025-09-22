@@ -1685,3 +1685,79 @@ Detoured run took 693ms
 [2025.09.22-11.29.54:824][734]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 1781.617065
 [2025.09.22-11.29.55:823][736]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
 [2025.09.22-11.29.55:823][736]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 1782.283813, Update Interval: 313.925598
+[2025.09.22-11.35.50:787][103]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 2137.582275
+[2025.09.22-11.35.51:791][106]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.09.22-11.35.51:791][106]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 2138.251953, Update Interval: 350.712616
+[2025.09.22-11.42.21:551][275]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 2528.349854
+[2025.09.22-11.42.22:549][278]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.09.22-11.42.22:549][278]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 2529.017334, Update Interval: 344.532593
+[2025.09.22-11.48.40:311][411]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 2907.110840
+[2025.09.22-11.48.41:308][414]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.09.22-11.48.41:308][415]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 2907.778320, Update Interval: 326.975922
+[2025.09.22-11.54.40:033][490]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 3266.834961
+[2025.09.22-11.54.41:037][493]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.09.22-11.54.41:037][493]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 3267.502197, Update Interval: 331.799072
+[2025.09.22-11.55.18:991][952]LogLiveCoding: Display: Starting Live Coding compile.
+[2025.09.22-11.55.31:346][410]Display: Reload/Re-instancing Complete: No object changes detected
+[2025.09.22-11.55.31:346][410]LogLiveCoding: Error: Live coding failed, please see Live console for more information
+[2025.09.22-11.55.39:919][809]LogUObjectHash: Compacting FUObjectHashTables data took   0.32ms
+[2025.09.22-11.55.39:942][809]LogStall: Shutdown...
+[2025.09.22-11.55.39:942][809]LogStall: Shutdown complete.
+[2025.09.22-11.55.39:964][809]LogSlate: Window 'Boids - Unreal Editor' being destroyed
+[2025.09.22-11.55.39:966][809]LogWindowsTextInputMethodSystem: Activated input method: English (United States) - (Keyboard).
+[2025.09.22-11.55.40:035][809]Cmd: QUIT_EDITOR
+[2025.09.22-11.55.40:035][810]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
+[2025.09.22-11.55.40:038][810]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2025.09.22-11.55.40:038][810]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2025.09.22-11.55.40:038][810]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2025.09.22-11.55.40:040][810]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2025.09.22-11.55.40:040][810]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.09.22-11.55.40:040][810]LogWorldPartition: UWorldPartition::Uninitialize : World = /Game/Untitled.Untitled
+[2025.09.22-11.55.40:044][810]LogStylusInput: Shutting down StylusInput subsystem.
+[2025.09.22-11.55.40:044][810]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
+[2025.09.22-11.55.40:044][810]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2025.09.22-11.55.40:045][810]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
+[2025.09.22-11.55.40:045][810]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.09.22-11.55.40:045][810]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
+[2025.09.22-11.55.40:045][810]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.09.22-11.55.40:045][810]LogWorld: UWorld::CleanupWorld for World_2, bSessionEnded=true, bCleanupResources=true
+[2025.09.22-11.55.40:045][810]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.09.22-11.55.40:045][810]LogRuntimeTelemetry: Recording EnginePreExit events
+[2025.09.22-11.55.40:047][810]LogStudioTelemetry: Ended StudioTelemetry Session
+[2025.09.22-11.55.40:053][810]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
+[2025.09.22-11.55.40:630][810]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerXAudio2)...
+[2025.09.22-11.55.40:630][810]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
+[2025.09.22-11.55.40:630][810]LogAudio: Display: Audio Device unregistered from world 'Untitled'.
+[2025.09.22-11.55.40:630][810]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
+[2025.09.22-11.55.40:630][810]LogAudioMixer: Display: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=1, StreamState=4
+[2025.09.22-11.55.40:633][810]LogAudioMixer: Display: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=1, StreamState=2
+[2025.09.22-11.55.40:639][810]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
+[2025.09.22-11.55.40:639][810]LogAudio: Display: Audio Device Manager Shutdown
+[2025.09.22-11.55.40:640][810]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2025.09.22-11.55.40:641][810]LogExit: Preparing to exit.
+[2025.09.22-11.55.40:664][810]LogUObjectHash: Compacting FUObjectHashTables data took   0.37ms
+[2025.09.22-11.55.41:195][810]LogEditorDataStorage: Deinitializing
+[2025.09.22-11.55.41:219][810]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2025.09.22-11.55.41:232][810]LogExit: Editor shut down
+[2025.09.22-11.55.41:234][810]LogExit: Transaction tracking system shut down
+[2025.09.22-11.55.41:302][810]LogExit: Object subsystem successfully closed.
+[2025.09.22-11.55.41:324][810]LogShaderCompilers: Display: Shaders left to compile 0
+[2025.09.22-11.55.41:370][810]LogMemoryProfiler: Shutdown
+[2025.09.22-11.55.41:370][810]LogNetworkingProfiler: Shutdown
+[2025.09.22-11.55.41:370][810]LoadingProfiler: Shutdown
+[2025.09.22-11.55.41:370][810]LogTimingProfiler: Shutdown
+[2025.09.22-11.55.41:370][810]LogChaosVDEditor: [FChaosVDExtensionsManager::UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2025.09.22-11.55.41:370][810]LogChaosVDEditor: [FChaosVDExtensionsManager::UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2025.09.22-11.55.41:637][810]LogChaosDD: Chaos Debug Draw Shutdown
+[2025.09.22-11.55.41:650][810]LogHttp: Warning: [FHttpManager::Shutdown] Unbinding delegates for 1 outstanding Http Requests:
+[2025.09.22-11.55.41:650][810]LogHttp: Warning: 	verb=[POST] url=[https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7BD1734D73-44DD-25BF-6416-7D99DF4277D8%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.6.0-43139311%2B%2B%2BUE5%2BRelease-5.6&UserID=a3c82c9a4ed236451e4641a4e7ff395d%7C%7C44002f78-ed36-4e0c-bb70-2b78ebd45716&AppEnvironment=datacollector-binary&UploadType=eteventstream] refs=[2] status=Processing
+[2025.09.22-11.55.42:187][810]LogEOSShared: FEOSSDKManager::Shutdown EOS_Shutdown Result=[EOS_Success]
+[2025.09.22-11.55.42:193][810]LogNFORDenoise: NFORDenoise function shutting down
+[2025.09.22-11.55.42:193][810]RenderDocPlugin: plugin has been unloaded.
+[2025.09.22-11.55.42:194][810]LogXGEController: Cleaning working directory: C:/Users/s4401106/AppData/Local/Temp/UnrealXGEWorkingDir/
+[2025.09.22-11.55.42:195][810]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetActorFactory id: 0
+[2025.09.22-11.55.42:195][810]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetSubObjectFactory id: 1
+[2025.09.22-11.55.42:195][810]LogPakFile: Destroying PakPlatformFile
+[2025.09.22-11.55.42:700][810]LogD3D12RHI: ~FD3D12DynamicRHI
+[2025.09.22-11.55.42:760][810]LogExit: Exiting.
+[2025.09.22-11.55.42:780][810]Log file closed, 09/22/25 12:55:42

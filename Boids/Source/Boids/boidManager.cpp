@@ -25,6 +25,7 @@ void AboidManager::BeginPlay()
 		ABoid* newBoid = GetWorld()->SpawnActor<ABoid>(SpawnLocation, SpawnRotation);
 		MyBoids.Add(newBoid);
 	}
+	TaggedBoid = MyBoids[0];
 }
 
 // Called every frame

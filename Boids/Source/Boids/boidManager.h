@@ -23,7 +23,9 @@ public:
 
 	USceneComponent* transform;
 
-	TArray<class ABoid*> MyBoids;
+	static TArray<class ABoid*> MyBoids;
+	static ABoid* lastTagged;
+	static ABoid* TaggedBoid;
 
 protected:
 	// Called when the game starts or when spawned
@@ -32,5 +34,5 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
+	static FVector ClosestBoidPosition(FVector pos);
 };

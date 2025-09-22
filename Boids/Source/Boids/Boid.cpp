@@ -1,7 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
+//VIDEO PROGRESS https://youtu.be/Pn04XlRZ6EM 37:42
 #include "Boid.h"
+#include "boidManager.h"
 
 // Sets default values
 ABoid::ABoid()
@@ -24,14 +25,26 @@ void ABoid::BeginPlay()
 }
 
 FVector ABoid::Seek(FVector position) {
+	FVector newVelocity = position - GetActorLocation();
+	newVelocity.Normalize();
+
 	return FVector();
 }
 
 FVector ABoid::Seek(FVector position) {
+	FVector newVelocity = position - GetActorLocation();
+	newVelocity.Normalize();
+
 	return FVector();
 }
 
 FVector ABoid::ClosestBoidPosition() {
+	float ClosestDistance = 9000000.0f;
+	for (ABoid* Boid : AboidManager::MyBoids) {
+		if (Boid == this || !Boid || Boid == AboidManager::lastTagged) {
+
+		}
+	}
 	return FVector();
 }
 
