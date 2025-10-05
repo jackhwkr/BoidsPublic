@@ -25,8 +25,15 @@ protected:
 	FVector Seek(FVector position);
 	FVector Flee(FVector position);
 
+	FVector Wander(float radius, float distance, float jitter);
+	FVector WanderDestination;
+
+	FVector Allignment(TArray<ABoid*> Neighbours);
+	FVector Cohesion(TArray<ABoid*> Neighbours);
+	FVector Separation(TArray<ABoid*> Neighbours);
+
 	UStaticMeshComponent* Mesh;
-	float Speed = 100.0f;
+	float Speed = 300.0f;
 
 public:	
 	// Called every frame

@@ -22,19 +22,22 @@ public:
 	float SpawnRadius = 500.0f;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
-	int MaxFleeDistance = 9000;
+	float NeighbourRadius = 900;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
-	int CatchRange = 100;
+	float SeperationWeight = 1;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
-	int ChaserMultiplier = 2;
+	float CohesionWeight = 1;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
+	float AllignmentWeight = 1;
+
 
 	USceneComponent* transform;
 
 	TArray<class ABoid*> MyBoids;
-	class ABoid* lastTagged;
-	class ABoid* TaggedBoid;
+	
 
 protected:
 	// Called when the game starts or when spawned
@@ -43,5 +46,5 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-	FVector ClosestBoidPosition(class ABoid* thisBoid);
+	TArray<class ABoid*> GetBoidNeighbourhood(class ABoid* thisBoid);
 };

@@ -20,14 +20,13 @@ void AboidManager::BeginPlay()
 	Super::BeginPlay();
 	
 	for (int i = 0; i < SpawnCount; i++) {
-		FVector SpawnLocation = (FMath::VRand() * SpawnRadius) + GetActorLocation();
+		FVector SpawnLocation = (FMath::VRand() * FMath::RandRange(0.0f, SpawnRadius)) + GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
 
 		ABoid* newBoid = GetWorld()->SpawnActor<ABoid>(SpawnLocation, SpawnRotation);
 		newBoid->Manager = this;
 		MyBoids.Add(newBoid);
 	}
-	TaggedBoid = MyBoids[0];
 }
 
 // Called every frame
@@ -41,31 +40,21 @@ void AboidManager::Tick(float DeltaTime)
 
 }
 
-FVector AboidManager::ClosestBoidPosition(ABoid* thisBoid)
+TArray<class ABoid*> AboidManager::GetBoidNeighbourhood(ABoid* thisBoid)
 {
-	float closestDistance = MaxFleeDistance;
-	FVector returnValue = FVector::ZeroVector;
+	TArray<class ABoid*> ReturnBoids;
 
 	for (ABoid* Boid : MyBoids) {
-		if (Boid == thisBoid || !Boid || Boid == lastTagged) {
+		if (Boid == thisBoid || !Boid) {
 			continue;
 		}
-		float aDistance = (Boid->GetActorLocation() - thisBoid->GetActorLocation()).Size();
-		if (aDistance < closestDistance) {
-			closestDistance = aDistance;
-			returnValue = Boid->GetActorLocation();
-		}
 
-		if (thisBoid == TaggedBoid) {
-			if (closestDistance < CatchRange) {
-				// Tag new boid
-				lastTagged = thisBoid;
-				TaggedBoid = thisBoid;
-			}
+		float aDistance = (Boid->GetActorLocation() - thisBoid->GetActorLocation()).Size();
+
+		if (aDistance < NeighbourRadius) {
+			ReturnBoids.Add(thisBoid);
 		}
 	}
 
-	
-
-	return returnValue;
+	return TArray<class ABoid*>();
 }

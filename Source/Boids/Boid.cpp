@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-//VIDEO PROGRESS https://youtu.be/Pn04XlRZ6EM 37:42
 #include "Boid.h"
 #include "boidManager.h"
 
@@ -33,10 +32,73 @@ FVector ABoid::Seek(FVector position) {
 }
 
 FVector ABoid::Flee(FVector position) {
-	FVector newVelocity = position - GetActorLocation();
+	FVector newVelocity = GetActorLocation() - position;
 	newVelocity.Normalize();
 
 	return newVelocity;
+}
+
+FVector ABoid::Wander(float radius, float distance, float jitter) {
+	FVector myLocation = GetActorLocation();
+	if (FVector::Dist(myLocation, WanderDestination) < 100.0f) {
+		// Get a new desination in front of the boid
+		FVector projectedPos = myLocation + (GetActorForwardVector() * distance);
+		WanderDestination = projectedPos + (FMath::VRand() * FMath::RandRange(0.0f, jitter));
+	}
+
+	// Continue going towards current destination
+	FVector jitterDestination = Seek(WanderDestination) + (FMath::VRand() * FMath::RandRange(0.0f, jitter));
+	return jitterDestination;
+}
+
+FVector ABoid::Allignment(TArray<ABoid*> Neighbours)
+{
+	if (Neighbours.Num() == 0) {
+		return FVector::ZeroVector;
+	}
+
+	FVector newVelocity;
+	for (ABoid* Boid : Neighbours) {
+		newVelocity += Boid->currentVelocity;
+	}
+
+	newVelocity /= Neighbours.Num();
+	newVelocity.Normalize();
+
+	return newVelocity;
+}
+
+FVector ABoid::Cohesion(TArray<ABoid*> Neighbours)
+{
+	if (Neighbours.Num() == 0) {
+		return FVector::ZeroVector;
+	}
+
+	FVector avgLocation;
+	float inverseVal = 1 / Neighbours.Num();
+
+	for (ABoid* Boid : Neighbours) {
+		avgLocation += (Boid->GetActorLocation() * inverseVal);
+	}
+
+	return Seek(avgLocation);
+}
+
+FVector ABoid::Separation(TArray<ABoid*> Neighbours)
+{
+	if (Neighbours.Num() == 0) {
+		return FVector::ZeroVector;
+	}
+
+	FVector avgFlee;
+
+	for (ABoid* Boid : Neighbours) {
+		avgFlee += Flee(Boid->GetActorLocation());
+	}
+
+	avgFlee.Normalize();
+
+	return avgFlee;
 }
 
 // Called every frame
@@ -50,17 +112,21 @@ void ABoid::UpdateBoid(float DeltaTime) {
 	FVector targetVelocity = FVector::ZeroVector;
 
 	// Find Velocity
-	FVector closestBoidPos = Manager->ClosestBoidPosition(this);
-	if (Manager->TaggedBoid == this) {
-		//Chaser
-		targetVelocity = Seek(closestBoidPos);
-		targetVelocity *= Manager->ChaserMultiplier;
+	TArray<ABoid*> closestBoids = Manager->GetBoidNeighbourhood(this);
+
+	//Adding Steering Behaviours
+	targetVelocity += Separation(closestBoids) * Manager->SeperationWeight;
+	targetVelocity += Cohesion(closestBoids) * Manager->CohesionWeight;
+	targetVelocity += Allignment(closestBoids) * Manager->AllignmentWeight;
+
+	targetVelocity.Normalize();
+
+	if (targetVelocity.Size() < 1.0f) {
+		targetVelocity += Wander(100.0f, 200.0f, 50.0f);
+		targetVelocity.Normalize();
 	}
-	else {
-		//Flee doer
-		targetVelocity = Flee(closestBoidPos);
-	}
-	//
+
+	// Apply Forces
 	FVector newForce = targetVelocity - currentVelocity;
 	currentVelocity += newForce * DeltaTime;
 
