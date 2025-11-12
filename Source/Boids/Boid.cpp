@@ -21,7 +21,6 @@ ABoid::ABoid()
 void ABoid::BeginPlay()
 {
 	Super::BeginPlay();
-	
 }
 
 FVector ABoid::Seek(FVector position) {
@@ -105,7 +104,6 @@ FVector ABoid::Separation(TArray<ABoid*> Neighbours)
 void ABoid::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
 }
 
 void ABoid::UpdateBoid(float DeltaTime) {

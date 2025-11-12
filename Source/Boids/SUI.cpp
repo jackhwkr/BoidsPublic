@@ -133,7 +133,7 @@ void SUI::Construct(const FArguments& InArgs)
 					.AutoHeight()
 					[
 						SAssignNew(AliText, STextBlock)
-							.Text(FText::FromString("Alignment Weight (0.5)"))
+							.Text(FText::FromString("Alignment Weight (1.0)"))
 							.Justification(ETextJustify::Left)
 							.Font(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 24))
 							.ColorAndOpacity(FSlateColor(FLinearColor(0, 0, 0, 1)))
