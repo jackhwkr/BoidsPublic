@@ -6,6 +6,9 @@
 #include "GameFramework/Actor.h"
 #include "boidManager.generated.h"
 
+
+//class ABoid;
+
 UCLASS()
 class BOIDS_API AboidManager : public AActor
 {
@@ -15,7 +18,7 @@ public:
 	// Sets default values for this actor's properties
 	AboidManager();
 
-	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category="Settings")
+	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
 	int SpawnCount = 30;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
@@ -25,13 +28,13 @@ public:
 	float NeighbourRadius = 900;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
-	float SeperationWeight = 1;
+	float SeparationWeight = 1;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
 	float CohesionWeight = 1;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
-	float AllignmentWeight = 1;
+	float AlignmentWeight = 1;
 
 
 	USceneComponent* transform;

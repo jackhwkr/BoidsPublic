@@ -51,7 +51,7 @@ FVector ABoid::Wander(float radius, float distance, float jitter) {
 	return jitterDestination;
 }
 
-FVector ABoid::Allignment(TArray<ABoid*> Neighbours)
+FVector ABoid::Alignment(TArray<ABoid*> Neighbours)
 {
 	if (Neighbours.Num() == 0) {
 		return FVector::ZeroVector;
@@ -115,9 +115,9 @@ void ABoid::UpdateBoid(float DeltaTime) {
 	TArray<ABoid*> closestBoids = Manager->GetBoidNeighbourhood(this);
 
 	//Adding Steering Behaviours
-	targetVelocity += Separation(closestBoids) * Manager->SeperationWeight;
+	targetVelocity += Separation(closestBoids) * Manager->SeparationWeight;
 	targetVelocity += Cohesion(closestBoids) * Manager->CohesionWeight;
-	targetVelocity += Allignment(closestBoids) * Manager->AllignmentWeight;
+	targetVelocity += Alignment(closestBoids) * Manager->AlignmentWeight;
 
 	targetVelocity.Normalize();
 

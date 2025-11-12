@@ -28,7 +28,7 @@ protected:
 	FVector Wander(float radius, float distance, float jitter);
 	FVector WanderDestination;
 
-	FVector Allignment(TArray<ABoid*> Neighbours);
+	FVector Alignment(TArray<ABoid*> Neighbours);
 	FVector Cohesion(TArray<ABoid*> Neighbours);
 	FVector Separation(TArray<ABoid*> Neighbours);
 

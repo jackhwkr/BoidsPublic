@@ -3,6 +3,12 @@
 
 #include "boidManager.h"
 #include "Boid.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "SUI.h"
+#include "Widgets/Layout/SConstraintCanvas.h"
+
+TSharedPtr<SUI> MyUI;
 
 // Sets default values
 AboidManager::AboidManager()
@@ -18,6 +24,21 @@ AboidManager::AboidManager()
 void AboidManager::BeginPlay()
 {
 	Super::BeginPlay();
+	
+	if (GEngine && GEngine->GameViewport) {
+		SAssignNew(MyUI, SUI);
+
+		TSharedRef<SConstraintCanvas> Canvas = SNew(SConstraintCanvas);
+
+		Canvas->AddSlot()
+			.Alignment(FVector2D(0, 0))
+			.Offset(FMargin(50, 50, 400, 425))
+			.Anchors(FAnchors(0, 0.2f))
+			[MyUI.ToSharedRef()];
+
+		GEngine->GameViewport->AddViewportWidgetContent(Canvas);
+		MyUI->Manager = this;
+	}
 	
 	for (int i = 0; i < SpawnCount; i++) {
 		FVector SpawnLocation = (FMath::VRand() * FMath::RandRange(0.0f, SpawnRadius)) + GetActorLocation();
@@ -37,7 +58,6 @@ void AboidManager::Tick(float DeltaTime)
 	for (ABoid* Boid : MyBoids) {
 		Boid->UpdateBoid(DeltaTime);
 	}
-
 }
 
 TArray<class ABoid*> AboidManager::GetBoidNeighbourhood(ABoid* thisBoid)
