@@ -43,7 +43,7 @@ void ANewBoid::UpdateBoid(float DeltaTime) {
 		FVector distanceVec = FVector(Boid->x, 1070, Boid->z) - FVector(x, 1070, z);
 		float distance = sqrtf(distanceVec.X * distanceVec.X + distanceVec.Z * distanceVec.Z);
 		if (distance < Manager->protectedRange) protectedBoids.Add(Boid);
-		else if (distance < Manager->visibleRange) visibleBoids.Add(Boid); // Test without else 
+		else if (distance < Manager->visibleRange) visibleBoids.Add(Boid);
 	}
 
 	// Run Separation, Alignment and Cohesion Functions
@@ -75,65 +75,54 @@ void ANewBoid::UpdateBoid(float DeltaTime) {
 }
 
 void ANewBoid::Separation(TArray<class ANewBoid*> protectedBoids) {
-	// Step 1
 	float close_dx = 0;
 	float close_dz = 0;
 
-	// Step 2
 	for (ANewBoid* Boid : protectedBoids) {
 		close_dx += x - Boid->x;
 		close_dz += z - Boid->z;
 	}
 
-	// Step 3
-	vx += close_dx * Manager->avoidFactor;
-	vz += close_dz * Manager->avoidFactor;
+	vx += close_dx * Manager->avoidFactor * Manager->SeparationWeight;
+	vz += close_dz * Manager->avoidFactor * Manager->SeparationWeight;
 }
 
 void ANewBoid::Alignment(TArray<class ANewBoid*> visibleBoids) {
-	// Step 1
 	float avg_vx = 0;
 	float avg_vz = 0;
 	int neighbouringBoids = 0;
 
-	// Step 2
 	for (ANewBoid* Boid : visibleBoids) {
 		avg_vx += Boid->vx;
 		avg_vz += Boid->vz;
 		neighbouringBoids++;
 	}
 
-	// Step 3
 	if (neighbouringBoids > 0) {
 		avg_vx = avg_vx / neighbouringBoids;
 		avg_vz = avg_vz / neighbouringBoids;
 	}
 
-	// Step 4
-	vx += (avg_vx - vx) * Manager->matchingFactor;
-	vz += (avg_vz - vz) * Manager->matchingFactor;
+	vx += (avg_vx - vx) * Manager->matchingFactor * Manager->AlignmentWeight;
+	vz += (avg_vz - vz) * Manager->matchingFactor * Manager->AlignmentWeight;
 }
 
 void ANewBoid::Cohesion(TArray<class ANewBoid*> visibleBoids) {
-	// Step 1
 	float avg_x = 0;
 	float avg_z = 0;
 	int neighbouringBoids = 0;
 
-	// Step 2
 	for (ANewBoid* Boid : visibleBoids) {
 		avg_x += Boid->x;
 		avg_z += Boid->z;
 		neighbouringBoids++;
 	}
 
-	// Step 3
 	if (neighbouringBoids > 0) {
 		avg_x = avg_x / neighbouringBoids;
 		avg_z = avg_z / neighbouringBoids;
 	}
 
-	// Step 4
-	vx += (avg_x - x) * Manager->centeringFactor;
-	vz += (avg_z - z) * Manager->centeringFactor;
+	vx += (avg_x - x) * Manager->centeringFactor * Manager->CohesionWeight;
+	vz += (avg_z - z) * Manager->centeringFactor * Manager->CohesionWeight;
 }

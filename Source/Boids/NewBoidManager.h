@@ -14,10 +14,10 @@ public:
 	ANewBoidManager();
 
 	// Screen Margins
-	int leftMargin = -480; // MinX = -520 //init 413
-	int rightMargin = 480; // MaxX = 520
-	int bottomMargin = -225; // MinZ = -250 //init 198
-	int topMargin = 225; // MaxZ = 250
+	int leftMargin = -480;
+	int rightMargin = 480; 
+	int bottomMargin = -225; 
+	int topMargin = 225; 
 
 	// Array to hold each boid
 	TArray<class ANewBoid*> MyBoids;
@@ -46,6 +46,14 @@ public:
 	float minSpeed = 3;
 	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
 	float maxSpeed = 6;
+
+	// Weight Values
+	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
+	float SeparationWeight = 1;
+	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
+	float AlignmentWeight = 1;
+	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly, Category = "Settings")
+	float CohesionWeight = 1;
 
 	USceneComponent* transform;
 protected:

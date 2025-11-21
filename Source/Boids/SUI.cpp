@@ -1,11 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 #include "SUI.h"
 #include "SlateOptMacros.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Input/SSlider.h"
-#include "boidManager.h"
+#include "NewBoidManager.h"
 
 BEGIN_SLATE_FUNCTION_BUILD_OPTIMIZATION
 void SUI::Construct(const FArguments& InArgs)
@@ -75,7 +73,7 @@ void SUI::Construct(const FArguments& InArgs)
 							[
 								SNew(SSlider)
 									.MinValue(0)
-									.MaxValue(1)
+									.MaxValue(3)
 									.Style(&(*SliderStyle))
 									.OnValueChanged_Lambda([this](float NewValue) {
 										ValueChanged(NewValue, 1);
@@ -96,7 +94,7 @@ void SUI::Construct(const FArguments& InArgs)
 					.AutoHeight()
 					[
 						SAssignNew(CohText, STextBlock)
-							.Text(FText::FromString("Cohesion Weight (0.5)"))
+							.Text(FText::FromString("Cohesion Weight (1.0)"))
 							.Justification(ETextJustify::Left)
 							.Font(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 24))
 							.ColorAndOpacity(FSlateColor(FLinearColor(0, 0, 0, 1)))
@@ -111,9 +109,8 @@ void SUI::Construct(const FArguments& InArgs)
 							[
 								SNew(SSlider)
 									.MinValue(0)
-									.MaxValue(1)
+									.MaxValue(3)
 									.Style(&(*SliderStyle))
-									.Value(0.5)
 									.OnValueChanged_Lambda([this](float NewValue) {
 										ValueChanged(NewValue, 2);
 									})
@@ -148,7 +145,7 @@ void SUI::Construct(const FArguments& InArgs)
 							[
 								SNew(SSlider)
 									.MinValue(0)
-									.MaxValue(1)
+									.MaxValue(3)
 									.Style(&(*SliderStyle))
 									.OnValueChanged_Lambda([this](float NewValue) {
 										ValueChanged(NewValue, 3);

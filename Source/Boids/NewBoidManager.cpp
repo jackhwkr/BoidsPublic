@@ -1,5 +1,9 @@
 #include "NewBoidManager.h"
 #include "NewBoid.h"
+#include "SUI.h"
+#include "Widgets/Layout/SConstraintCanvas.h"
+
+TSharedPtr<SUI> MyUI;
 
 // Sets default values
 ANewBoidManager::ANewBoidManager()
@@ -14,6 +18,21 @@ ANewBoidManager::ANewBoidManager()
 void ANewBoidManager::BeginPlay()
 {
 	Super::BeginPlay();
+	
+	if (GEngine && GEngine->GameViewport) {
+		SAssignNew(MyUI, SUI);
+
+		TSharedRef<SConstraintCanvas> Canvas = SNew(SConstraintCanvas);
+
+		Canvas->AddSlot()
+			.Alignment(FVector2D(0, 0))
+			.Offset(FMargin(50, 50, 400, 425))
+			.Anchors(FAnchors(0, 0.2f))
+			[MyUI.ToSharedRef()];
+
+		GEngine->GameViewport->AddViewportWidgetContent(Canvas);
+		MyUI->Manager = this;
+	}
 	
 	for (int i = 0; i < spawnCount; i++) {
 		FVector SpawnLocation = FVector(FMath::RandRange(-520, 520), 1070, FMath::RandRange(-250, 250));

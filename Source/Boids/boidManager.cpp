@@ -1,5 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
-
+/*
 
 #include "boidManager.h"
 #include "Boid.h"
@@ -37,7 +37,7 @@ void AboidManager::BeginPlay()
 			[MyUI.ToSharedRef()];
 
 		GEngine->GameViewport->AddViewportWidgetContent(Canvas);
-		MyUI->Manager = this;
+		//MyUI->Manager = this;
 	}
 	
 	for (int i = 0; i < SpawnCount; i++) {
@@ -77,4 +77,4 @@ TArray<class ABoid*> AboidManager::GetBoidNeighbourhood(ABoid* thisBoid)
 	}
 
 	return TArray<class ABoid*>();
-}
+}*/

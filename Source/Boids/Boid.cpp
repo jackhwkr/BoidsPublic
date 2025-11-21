@@ -1,5 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
-
+/*
 #include "Boid.h"
 #include "boidManager.h"
 
@@ -133,4 +133,4 @@ void ABoid::UpdateBoid(float DeltaTime) {
 
 	SetActorLocation(location);
 }
-
+*/

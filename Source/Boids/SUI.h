@@ -16,7 +16,7 @@ public:
 	void Construct(const FArguments& InArgs);
 	void ValueChanged(float NewValue, int Selector);
 
-	class AboidManager* Manager;
+	class ANewBoidManager* Manager;
 
 private:
 	TSharedPtr<FSliderStyle> SliderStyle;
